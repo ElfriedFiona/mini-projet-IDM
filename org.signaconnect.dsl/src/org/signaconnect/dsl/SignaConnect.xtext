@@ -1,0 +1,40 @@
+grammar org.signaconnect.dsl.SignaConnect with org.eclipse.xtext.common.Terminals
+
+generate signaconnect "http://signaconnect/1.0"
+
+// Chaque règle correspond à une classe de signaconnect.ecore.
+// Les noms sont identiques à ceux du métamodèle.
+
+Catalogue:
+	{Catalogue}
+	'catalogue'
+	(langues+=LangueSignes)*
+	(categories+=Categorie)*
+	(signes+=Signe)*
+	(expressions+=Expression)*;
+
+LangueSignes:
+	'langue' name=ID 'nom' nom=STRING;
+
+Categorie:
+	'categorie' name=ID 'ordre' ordre=INT;
+
+Signe:
+	'signe' name=ID 'mot' motFrancais=STRING
+	('description' description=STRING)?
+	'langue' langue=[LangueSignes|ID]
+	'categorie' categorie=[Categorie|ID]
+	ressources+=RessourceVideo+;
+
+RessourceVideo:
+	'video' url=STRING 'licence' licence=STRING 'statut' statut=StatutValidation;
+
+enum StatutValidation:
+	NON_VALIDE | VALIDE;
+
+Expression:
+	'expression' name=ID 'phrase' phraseFrancaise=STRING
+	elements+=ElementExpression+;
+
+ElementExpression:
+	'element' 'ordre' ordre=INT 'signe' signe=[Signe|ID];

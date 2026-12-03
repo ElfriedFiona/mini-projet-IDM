@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<genmodel:GenModel xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:ecore="http://www.eclipse.org/emf/2002/Ecore"
+    xmlns:genmodel="http://www.eclipse.org/emf/2002/GenModel" modelDirectory="/signaconnect.metamodel/src" modelPluginID="signaconnect.metamodel"
+    modelName="Signaconnect" rootExtendsClass="org.eclipse.emf.ecore.impl.MinimalEObjectImpl$Container"
+    importerID="org.eclipse.emf.importer.ecore" complianceLevel="25.0" copyrightFields="false"
+    operationReflection="true" importOrganizing="true">
+  <foreignModel>signaconnect.ecore</foreignModel>
+  <genPackages prefix="Signaconnect" disposableProviderFactory="true" ecorePackage="signaconnect.ecore#/">
+    <genEnums typeSafeEnumCompatible="false" ecoreEnum="signaconnect.ecore#//StatutValidation">
+      <genEnumLiterals ecoreEnumLiteral="signaconnect.ecore#//StatutValidation/NON_VALIDE"/>
+      <genEnumLiterals ecoreEnumLiteral="signaconnect.ecore#//StatutValidation/VALIDE"/>
+    </genEnums>
+    <genClasses ecoreClass="signaconnect.ecore#//Catalogue">
+      <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference signaconnect.ecore#//Catalogue/langues"/>
+      <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference signaconnect.ecore#//Catalogue/categories"/>
+      <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference signaconnect.ecore#//Catalogue/signes"/>
+      <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference signaconnect.ecore#//Catalogue/expressions"/>
+    </genClasses>
+    <genClasses ecoreClass="signaconnect.ecore#//LangueSignes">
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute signaconnect.ecore#//LangueSignes/name"/>
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute signaconnect.ecore#//LangueSignes/nom"/>
+    </genClasses>
+    <genClasses ecoreClass="signaconnect.ecore#//Categorie">
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute signaconnect.ecore#//Categorie/name"/>
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute signaconnect.ecore#//Categorie/ordre"/>
+    </genClasses>
+    <genClasses ecoreClass="signaconnect.ecore#//Signe">
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute signaconnect.ecore#//Signe/name"/>
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute signaconnect.ecore#//Signe/motFrancais"/>
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute signaconnect.ecore#//Signe/description"/>
+      <genFeatures notify="false" createChild="false" propertySortChoices="true" ecoreFeature="ecore:EReference signaconnect.ecore#//Signe/langue"/>
+      <genFeatures notify="false" createChild="false" propertySortChoices="true" ecoreFeature="ecore:EReference signaconnect.ecore#//Signe/categorie"/>
+      <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference signaconnect.ecore#//Signe/ressources"/>
+    </genClasses>
+    <genClasses ecoreClass="signaconnect.ecore#//RessourceVideo">
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute signaconnect.ecore#//RessourceVideo/url"/>
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute signaconnect.ecore#//RessourceVideo/licence"/>
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute signaconnect.ecore#//RessourceVideo/statut"/>
+    </genClasses>
+    <genClasses ecoreClass="signaconnect.ecore#//Expression">
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute signaconnect.ecore#//Expression/name"/>
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute signaconnect.ecore#//Expression/phraseFrancaise"/>
+      <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference signaconnect.ecore#//Expression/elements"/>
+    </genClasses>
+    <genClasses ecoreClass="signaconnect.ecore#//ElementExpression">
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute signaconnect.ecore#//ElementExpression/ordre"/>
+      <genFeatures notify="false" createChild="false" propertySortChoices="true" ecoreFeature="ecore:EReference signaconnect.ecore#//ElementExpression/signe"/>
+    </genClasses>
+  </genPackages>
+</genmodel:GenModel>

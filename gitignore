@@ -1,0 +1,38 @@
+# ----- Fichiers produits par Eclipse (espace de travail) -----
+.metadata/
+.recommenders/
+.settings/
+bin/
+target/
+*.class
+*.launch.bak
+
+# ----- Fichiers temporaires d'Eclipse et des outils EMF -----
+*.tmp
+*.bak
+*~
+
+# ----- Code généré par Xtext et MWE2 : regénéré à chaque build -----
+/src-gen/
+/xtend-gen/
+/xtend-gen-test/
+/.apt_generated/
+
+# ----- Génération Acceleo : regénérée à chaque lancement -----
+catalogue.generated.js
+src/signaconnect/gen/GenerateCatalogue.java
+
+# ----- Dépendances JavaScript (au cas où un projet Node est ajouté) -----
+node_modules/
+npm-debug.log*
+
+# ----- Archives et fichiers de travail -----
+*.zip
+*.rar
+*.7z
+~$*.pptx
+
+# ----- Fichiers du système d'exploitation -----
+.DS_Store
+Thumbs.db
+desktop.ini

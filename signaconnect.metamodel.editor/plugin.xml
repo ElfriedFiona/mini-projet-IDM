@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?eclipse version="3.0"?>
+
+<!--
+-->
+
+<plugin>
+
+   <extension point="org.eclipse.ui.newWizards">
+      <!-- @generated signaconnect -->
+      <category
+            id="org.eclipse.emf.ecore.Wizard.category.ID"
+            name="%_UI_Wizard_category"/>
+      <wizard
+            id="signaconnect.presentation.SignaconnectModelWizardID"
+            name="%_UI_SignaconnectModelWizard_label"
+            class="signaconnect.presentation.SignaconnectModelWizard"
+            category="org.eclipse.emf.ecore.Wizard.category.ID"
+            icon="icons/full/obj16/SignaconnectModelFile.gif">
+         <description>%_UI_SignaconnectModelWizard_description</description>
+         <selection class="org.eclipse.core.resources.IResource"/>
+      </wizard>
+   </extension>
+
+   <extension point="org.eclipse.ui.editors">
+      <!-- @generated signaconnect -->
+      <editor
+            id="signaconnect.presentation.SignaconnectEditorID"
+            name="%_UI_SignaconnectEditor_label"
+            icon="icons/full/obj16/SignaconnectModelFile.gif"
+            extensions="signaconnect"
+            class="signaconnect.presentation.SignaconnectEditor"
+            contributorClass="signaconnect.presentation.SignaconnectActionBarContributor">
+      </editor>
+   </extension>
+
+</plugin>

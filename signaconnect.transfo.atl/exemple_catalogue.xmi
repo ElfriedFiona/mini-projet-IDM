@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<signaconnect:Catalogue xmi:version="2.0"
+    xmlns:xmi="http://www.omg.org/XMI"
+    xmlns:signaconnect="http://signaconnect/1.0">
+  <langues name="lsf" nom="Langue des signes française"/>
+  <categories name="salutations" ordre="1"/>
+  <categories name="famille" ordre="2"/>
+  <signes name="bonjour" motFrancais="bonjour" langue="//@langues.0" categorie="//@categories.0">
+    <ressources url="bonjour.mp4" licence="licence_exemple" statut="NON_VALIDE"/>
+  </signes>
+  <signes name="merci" motFrancais="merci" langue="//@langues.0" categorie="//@categories.0">
+    <ressources url="merci.mp4" licence="licence_exemple" statut="NON_VALIDE"/>
+  </signes>
+  <signes name="maman" motFrancais="maman" langue="//@langues.0" categorie="//@categories.1">
+    <ressources url="maman.mp4" licence="licence_exemple" statut="NON_VALIDE"/>
+  </signes>
+  <expressions name="salut" phraseFrancaise="bonjour merci">
+    <elements ordre="1" signe="//@signes.0"/>
+    <elements ordre="2" signe="//@signes.1"/>
+  </expressions>
+</signaconnect:Catalogue>

@@ -1,0 +1,60 @@
+
+[comment encoding = UTF-8 /]
+
+[module generateCatalogue('http://signaconnect/app/1.0')/]
+
+[comment Génère catalogue.generated.js à partir d'un modèle AppCatalog. /]
+
+[template public main(c : Catalog)]
+[comment @main /]
+
+[file ('catalogue.generated.js', false, 'UTF-8')]
+
+// Fichier généré par Acceleo à partir du modèle AppCatalog.
+
+export const LANGUE = '[c.langue/]';
+
+export const CATEGORIES = ['['/]
+[for (cat : Categorie | c.categories) separator (',')]
+  { nom: '[cat.nom/]', ordre: [cat.ordre/] }
+[/for]
+[']'/];
+
+export const ENTREES = ['['/]
+[for (e : Entree | c.entrees) separator (',')]
+  {
+    id: '[e.id/]',
+    motFrancais: '[e.motFrancais/]',
+    description: '[e.description/]',
+    categorieNom: '[e.categorie.nom/]',
+    videos: ['['/]
+    [for (v : Video | e.videos) separator (',')]
+      { url: '[v.url/]', licence: '[v.licence/]', statut: '[v.statut/]' }
+    [/for]
+    [']'/]
+  }
+[/for]
+[']'/];
+
+export const SEQUENCES = ['['/]
+[for (s : Sequence | c.sequences) separator (',')]
+  {
+    id: '[s.id/]',
+    phrase: '[s.phrase/]',
+    entrees: ['['/][for (x : Entree | s.entrees) separator (',')]'[x.id/]'[/for][']'/]
+  }
+[/for]
+[']'/];
+
+[protected ('fonctionsManuelles')]
+// Zone protégée : ce code est conservé à chaque génération.
+
+export function rechercher(mot) {
+  const cle = (texte) => texte.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
+  return ENTREES.filter((e) => cle(e.motFrancais).includes(cle(mot)));
+}
+
+[/protected]
+
+[/file]
+[/template]

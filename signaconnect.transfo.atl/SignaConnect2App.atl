@@ -1,0 +1,62 @@
+-- Transformation ATL : modèle SignaConnect (source) vers modèle AppCatalog (cible)
+-- Métamodèle source  : SignaConnect  (signaconnect.ecore)
+-- Métamodèle cible   : AppCatalog    (appcatalog.ecore)
+
+module SignaConnect2App;
+create OUT : AppCatalog from IN : SignaConnect;
+
+-- Helper : un signe n'est exporté que s'il possède au moins une ressource vidéo (RG03)
+helper context SignaConnect!Signe def : estExporte : Boolean =
+    self.ressources->notEmpty();
+
+-- Le catalogue racine : langue, catégories, entrées et séquences
+rule Catalogue2Catalog {
+    from c : SignaConnect!Catalogue
+    to t : AppCatalog!Catalog (
+        langue <- c.langues->first().name,
+        categories <- c.categories,
+        entrees <- c.signes->select(s | s.estExporte),
+        sequences <- c.expressions
+    )
+}
+
+-- Chaque catégorie devient une catégorie de l'application
+rule Categorie2Categorie {
+    from c : SignaConnect!Categorie
+    to t : AppCatalog!Categorie (
+        nom <- c.name,
+        ordre <- c.ordre
+    )
+}
+
+-- Chaque signe exporté devient une entrée de l'application
+rule Signe2Entree {
+    from s : SignaConnect!Signe (s.estExporte)
+    to e : AppCatalog!Entree (
+        id <- s.name,
+        motFrancais <- s.motFrancais,
+        description <- s.description,
+        categorie <- s.categorie,
+        videos <- s.ressources
+    )
+}
+
+-- Chaque ressource vidéo devient une vidéo ; l'énumération est convertie en texte
+rule RessourceVideo2Video {
+    from r : SignaConnect!RessourceVideo
+    to v : AppCatalog!Video (
+        url <- r.url,
+        licence <- r.licence,
+        statut <- r.statut.toString()
+    )
+}
+
+-- Chaque expression devient une séquence ordonnée d'entrées
+rule Expression2Sequence {
+    from x : SignaConnect!Expression
+    to s : AppCatalog!"Sequence" (
+        id <- x.name,
+        phrase <- x.phraseFrancaise,
+        entrees <- x.elements->sortedBy(e | e.ordre)->collect(e | e.signe)
+    )
+}

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="ISO-8859-1"?>
+<app:Catalog xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:app="http://signaconnect/app/1.0" langue="lsf">
+  <categories nom="salutations" ordre="1"/>
+  <categories nom="famille" ordre="2"/>
+  <entrees id="bonjour" motFrancais="bonjour" categorie="//@categories.0">
+    <videos url="bonjour.mp4" licence="licence_exemple" statut="NON_VALIDE"/>
+  </entrees>
+  <entrees id="merci" motFrancais="merci" categorie="//@categories.0">
+    <videos url="merci.mp4" licence="licence_exemple" statut="NON_VALIDE"/>
+  </entrees>
+  <entrees id="maman" motFrancais="maman" categorie="//@categories.1">
+    <videos url="maman.mp4" licence="licence_exemple" statut="NON_VALIDE"/>
+  </entrees>
+  <sequences id="salut" phrase="bonjour merci" entrees="//@entrees.0 //@entrees.1"/>
+</app:Catalog>
